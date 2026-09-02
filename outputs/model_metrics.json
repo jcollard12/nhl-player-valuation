@@ -1,0 +1,20 @@
+{
+  "matching": {
+    "contracts": 588,
+    "season_coverage": 524,
+    "accepted": 496,
+    "clean": 488
+  },
+  "performance_model": {
+    "train_rows": 4956,
+    "test_rows": 656,
+    "mae": 0.3665,
+    "r2": 0.6668
+  },
+  "valuation_model": {
+    "train_rows": 306,
+    "test_rows": 182,
+    "mae": 0.8565,
+    "r2": 0.6829
+  }
+}

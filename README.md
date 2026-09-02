@@ -251,7 +251,10 @@ For example:
 
 This avoids using the player's future performance to explain a contract that was signed before that performance occurred.
 
-The resulting dataset contains **588 historical contracts**.
+The raw source contains **588 historical contracts**. The reproducible matcher
+keeps only records with corroborating season, stat-line, and name evidence;
+the current clean modeling file contains **488 validated links**. Every source
+row, including unresolved records, remains available in the matching audit.
 
 The target variable is the player's salary-cap percentage.
 
@@ -287,9 +290,10 @@ Predicted AAV =
 Predicted Cap Percentage × Salary Cap
 ```
 
-The valuation model achieved an approximate:
+On the reproducible time-based holdout (2019-20 contract-performance rows),
+the valuation model achieved:
 
-**R² ≈ 0.80**
+**R² = 0.6829; MAE = 0.8565 cap-percentage points**
 
 on the contract dataset.
 
@@ -424,7 +428,9 @@ The results should be interpreted with several important limitations.
 
 ## 1. Contract sample
 
-The salary model is based on **588 contracts**, while the NHL contains many more player contracts.
+The raw salary source contains **588 contracts**; after transparent matching
+and validation, the current valuation model uses **488 linked contracts**.
+The NHL contains many more player contracts.
 
 The sample may not perfectly represent the entire NHL salary distribution.
 
@@ -524,6 +530,31 @@ pip install -r requirements.txt
 ---
 
 # Running the Project
+
+Run the complete reproducible workflow from the repository root:
+
+```bash
+.venv/bin/python run_pipeline.py
+```
+
+It creates the following generated artifacts:
+
+- `data/raw/contract_player_matches_audit.csv` — every contract, including
+  unresolved records and matching evidence.
+- `data/raw/contract_player_matches_clean.csv` — validated contract/player
+  links suitable for modeling.
+- `data/processed/player_season_features.csv` — engineered player-season data.
+- `data/processed/contract_valuation_dataset.csv` and
+  `data/processed/performance_transitions.csv` — model-ready datasets.
+- `outputs/model_metrics.json` — time-based holdout results.
+
+Run the lightweight regression checks with:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+See `MODEL_CARD.md` for the matching policy, validation design, and limits.
 
 The exploratory analysis is contained in:
 
