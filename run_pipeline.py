@@ -1,7 +1,7 @@
 """Run the complete data matching, feature engineering, and model evaluation."""
-import json
 
-from src.pipeline import run
+from src.pipeline import main
+
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2))
+    main()
