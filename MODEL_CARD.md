@@ -44,6 +44,7 @@ The final models use:
 - Position
 - Games played
 - Total minutes
+- Time on ice per game (salary model only)
 - Points/60
 - Goals/60
 - Assists/60
@@ -137,11 +138,12 @@ Average results:
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Ridge | 1.316 | 1.706 | 0.590 |
-| Gradient Boosting | 1.340 | 1.746 | 0.587 |
-| Random Forest | 1.498 | 1.938 | 0.476 |
+| Gradient Boosting | 1.181 | 1.570 | 0.664 |
+| Ridge | 1.260 | 1.630 | 0.618 |
+| Random Forest | 1.274 | 1.686 | 0.617 |
+| Baseline (points per game only) | 1.706 | 2.068 | 0.389 |
 
-The current pipeline selects Ridge Regression based on the lowest average MAE.
+The current pipeline selects Gradient Boosting based on the lowest average MAE.
 
 Predicted cap percentage is converted to AAV using:
 
@@ -225,7 +227,7 @@ The analysis is also limited to skaters.
 
 ### Model limitations
 
-The salary model uses unconstrained Ridge Regression.
+The salary model is a Gradient Boosting regressor with no constraint on its output.
 
 Therefore, theoretically infeasible predictions such as negative salary-cap percentages can occur.
 

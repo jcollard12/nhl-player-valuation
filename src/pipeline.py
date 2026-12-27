@@ -60,8 +60,12 @@ VALUE_FEATURES = [
     "assists_per_60",
     "gamesPlayed",
     "total_minutes",
+    "toi_per_game",
     "positionCode",
 ]
+
+# Simple benchmark: what points per game alone can explain.
+BASELINE_FEATURES = ["pointsPerGame"]
 
 
 # ============================================================
@@ -608,6 +612,24 @@ def compare_salary_models(
                 }
             )
 
+    # Same walk-forward test for the points-only benchmark.
+    for season in seasons[1:]:
+        train = valuation.loc[valuation["performance_season"] < season]
+        test = valuation.loc[valuation["performance_season"] == season]
+        model = build_model_pipeline(BASELINE_FEATURES, "ridge")
+        model.fit(train[BASELINE_FEATURES], train["cap_pct"])
+        predicted = model.predict(test[BASELINE_FEATURES])
+        results.append(
+            {
+                "model": "baseline_points_only",
+                "season": season,
+                "n_test": int(len(test)),
+                "mae": float(mean_absolute_error(test["cap_pct"], predicted)),
+                "rmse": float(np.sqrt(mean_squared_error(test["cap_pct"], predicted))),
+                "r2": float(r2_score(test["cap_pct"], predicted)),
+            }
+        )
+
     return pd.DataFrame(results)
 
 
@@ -883,7 +905,7 @@ def main() -> None:
 
     # Select the model using walk-forward MAE.
     best_model = (
-        average_comparison.index[0]
+        average_comparison.drop("baseline_points_only").index[0]
         if not average_comparison.empty
         else None
     )

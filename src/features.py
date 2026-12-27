@@ -29,6 +29,8 @@ def add_per60_metrics(df: pd.DataFrame) -> pd.DataFrame:
         df["assists"] / df["total_minutes"]
     ) * 60
 
+    df["toi_per_game"] = df["timeOnIcePerGame"] / 60
+
     per60_columns = [
         "goals_per_60",
         "points_per_60",
