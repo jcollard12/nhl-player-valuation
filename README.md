@@ -53,10 +53,9 @@ Gradient Boosting did best. Adding ice time per game helped a lot. My guess is t
 |---|---|---:|---:|
 | David Perron | 2017-18 | $4.00M | $8.18M |
 | Tyson Barrie | 2019-20 | $3.75M | $6.99M |
-| Jason Spezza | 2019-20 | $0.70M | $3.07M |
+| Eric Staal   | 2018-19 | $3.25M | $6.38M |
 
-These need context. McDavid being "expensive" doesn't mean he's overrated: a team pays a 20 year old star for what he will do, and the model only sees one season. Anderson only played 26 games that season. Spezza was a 36 year old on a cheap one year deal, and players don't always sign for the most money.
-
+These need context. McDavid being "expensive" doesn't mean he's overrated: a team pays a 20 year old star for what he will do, and the model only sees one season. Anderson only played 26 games that season. Some players also don't sign for the most money they could get.
 ## What the model can't see
 
 - Defence, leadership, playoffs and free agent status are not included. Goalies are not in the project.
