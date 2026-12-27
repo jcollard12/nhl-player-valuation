@@ -62,6 +62,16 @@ These need context. McDavid being "expensive" doesn't mean he's overrated: a tea
 - I picked the model and features based on the test seasons, so the scores are probably a bit optimistic.
 - A big gap doesn't prove a player is overpaid. It can just mean the model is missing something.
 
+## Data sources
+
+| Data | Source |
+|---|---|
+| Skater stats | NHL Stats API |
+| Birth dates | NHL Player API |
+| Salary cap | NHL/NHLPA published figures, stored in data/raw/nhl_salary_cap.csv |
+| Contracts (588) | Original source not recorded, not independently verified |
+| Calculated variables | Produced by this project's Python pipeline |
+
 ## Run it
 
 ```bash
